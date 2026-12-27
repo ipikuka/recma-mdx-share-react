@@ -1,6 +1,6 @@
 {
   "name": "recma-mdx-share-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Recma plugin to share the React instance of the page with the components that MDX imports, so that they can use hooks and JSX.",
   "type": "module",
   "main": "./dist/index.js",
