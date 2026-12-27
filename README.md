@@ -197,8 +197,8 @@ When a module that MDX imports asks for one of the following, the hook gives it 
 
 ## Limitations
 
-- **`useState`, `useEffect` and `createContext` do not work in Server Components.** This is a rule of React. If a component calls one of them, the error tells you its name. Add `"use client"` to such a component and bundle it with your application.
-- Node.js loads a module only once. If your application has already loaded a package without the bundler, the package keeps the React that it got. In the same way, a package that MDX loads first keeps the React of the page.
+- **`useState`, `useEffect` and `createContext` do not work in Server Components.** This is a rule of React. If a component calls a missing hook, the error tells you its name. `createContext` is `undefined`, as in every Server Component, so a library can check it before it uses it, as `react-icons` does. A component that calls it without a check fails with `createContext is not a function`. Add `"use client"` to such a component and bundle it with your application.
+- **The first import of a module decides which React it gets**, because Node.js loads a module only once for each process. If a document without the plugin imports `./Faq.mjs` first, its hooks also fail later in a document with the plugin, until you restart the server. So use the plugin in every document that imports the same module. In the same way, a package that your application has already loaded without the bundler keeps the React that it got, and a package that MDX loads first keeps the React of the page.
 - An `import` of `react` in the MDX document itself is not changed.
 - It works only with the output format `function-body`, and only in Node.js. It has no effect on MDX that runs in the browser.
 

@@ -34,6 +34,8 @@ const native = nodeModule.createRequire(baseUrl)("./context/native.cjs") as Nati
 const page: Record<string, unknown> = { ...React };
 page["module.exports"] = React;
 delete page.useState;
+delete page.createContext;
+delete page.Component;
 delete page.StrictMode;
 
 const runtime = {
@@ -102,6 +104,13 @@ describe("the hook in the module loader of Node.js", () => {
     await expect(render(source)).rejects.toThrow(
       "[recma-mdx-share-react] React.useState is not available here.",
     );
+  });
+
+  // ******************************************
+  test("a module can check whether the page has createContext", async () => {
+    const source = `import Context from "./context/Context.mjs"\n\n<Context />`;
+
+    expect(await render(source)).toBe("<b>undefined undefined</b>");
   });
 
   // ******************************************

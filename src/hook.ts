@@ -54,7 +54,8 @@ function composeJsxRuntime({ jsx, jsxs, jsxDEV, Fragment }: Runtime): Exports {
 /**
  * Composes the exports of "react": the React of the page, and a function that throws for each
  * export that it lacks. For example, React has no "useState" in Server Components; without a
- * replacement, a module that only imports it could not be loaded.
+ * replacement, a module that only imports it could not be loaded. "createContext" is only
+ * undefined, because libraries such as "react-icons" check it while they load.
  */
 function composeReact(react: Exports, original: Exports): Exports {
   const exports: Exports = { ...react };
@@ -64,6 +65,11 @@ function composeReact(react: Exports, original: Exports): Exports {
 
   for (const [name, value] of Object.entries(original)) {
     if (name in exports) continue;
+
+    if (name === "createContext") {
+      exports[name] = undefined;
+      continue;
+    }
 
     exports[name] =
       typeof value === "function"
