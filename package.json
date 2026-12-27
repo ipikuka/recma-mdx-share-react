@@ -1,0 +1,100 @@
+{
+  "name": "recma-mdx-share-react",
+  "version": "1.0.0",
+  "description": "Recma plugin to share the React instance of the page with the components that MDX imports, so that they can use hooks and JSX.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc --build tsconfig.build.json && type-coverage",
+    "format": "npm run prettier && npm run lint",
+    "prettier": "prettier --write .",
+    "lint": "eslint .",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --config ./jest.config.cjs",
+    "test:watch": "npm run test -- --watch",
+    "test-coverage": "npm run test -- --coverage",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run format && npm run test-coverage"
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ipikuka/recma-mdx-share-react.git"
+  },
+  "keywords": [
+    "unified",
+    "estree",
+    "esast",
+    "mdx",
+    "mdxjs",
+    "plugin",
+    "recma",
+    "recma plugin",
+    "recma mdx",
+    "share react",
+    "react hooks",
+    "jsx runtime",
+    "react server components",
+    "recma share react",
+    "recma mdx share react"
+  ],
+  "author": "ipikuka <talatkuyuk@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/ipikuka/recma-mdx-share-react#readme",
+  "bugs": {
+    "url": "https://github.com/ipikuka/recma-mdx-share-react/issues"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@mdx-js/mdx": "^3.1.1",
+    "@types/dedent": "^0.7.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "dedent": "^1.7.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rimraf": "^6.1.4",
+    "ts-jest": "^29.4.15",
+    "type-coverage": "^2.31.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "unified": "^11.0.5"
+  },
+  "dependencies": {
+    "@types/estree": "^1.0.11",
+    "estree-util-visit": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "peerDependencies": {
+    "unified": "^11"
+  },
+  "sideEffects": false,
+  "typeCoverage": {
+    "atLeast": 100,
+    "detail": true,
+    "ignoreAsAssertion": true,
+    "strict": true
+  }
+}
